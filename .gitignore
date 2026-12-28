@@ -1,0 +1,17 @@
+.venv/
+.pio/
+backup/
+__pycache__/
+*.so
+*.npz
+.env
+.env.*
+*.pem
+*.key
+*.bin
+*.elf
+*.map
+*.log
+.vscode/
+.idea/
+train/weights[0-9]*.h

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84">
+<defs><clipPath id="body"><path clip-rule="evenodd" d="M30 66C17 52 20 36 37 20C30 13 40 6 46 12Q49 15 45 20Q37 32 38 45H45Q45 30 49 23C65 38 63 54 54 66Z"/></clipPath></defs>
+<g stroke="#383638" stroke-width="2" stroke-linejoin="round" fill="#fafafa">
+<path fill-rule="evenodd" d="M30 66C17 52 20 36 37 20C30 13 40 6 46 12Q49 15 45 20Q37 32 38 45H45Q45 30 49 23C65 38 63 54 54 66Z"/>
+<path clip-path="url(#body)" stroke="none" fill="#111" opacity=".08" d="M38 14Q72 37 42 64H76V10Z"/>
+
+<path d="M18 76Q18 67 21 66Q25 62 42 62Q59 62 63 66Q66 67 66 76Z"/><path stroke="none" opacity=".13" fill="#fff" d="M21 70Q24 63 42 64Q60 63 63 70Q42 66 21 70Z"/>
+</g></svg>

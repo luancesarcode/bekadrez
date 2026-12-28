@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gambito · Xadrez</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css">
+<body>
+<nav><img src="assets/logo.svg" alt="Gambito"><button id="home" title="Tabuleiro" data-i="grid"></button><button id="archive" title="Partidas salvas" data-i="history"></button><button id="chip" title="ESP32" data-i="cpu"></button><button id="settings" title="Ajustes" data-i="settings"></button></nav>
+<header><strong>Gamb<span>ito</span></strong><small>/</small> Contra o ESP32 <button id="device"><i></i> ESP32 offline</button></header>
+<main>
+<section>
+<div class="player"><img src="assets/classic/bk.svg">Pretas <button id="rating">Ratings internos</button> <small id="bc"></small></div>
+<div id="board"></div>
+<div class="player"><img src="assets/classic/wk.svg">Brancas <small id="wc"></small></div>
+</section>
+<aside>
+<article><h2><span data-i="play"></span> Partida</h2>
+<div class="body"><div id="opponent">Você · Brancas <span>ESP32 · Pretas</span></div>
+<button id="reset" data-i="plus">Nova partida</button></div></article>
+<article class="history"><h2><span data-i="history"></span> Histórico de lances <button id="save" title="Baixar PGN" data-i="save"></button></h2>
+<div class="row"><small>#</small>Brancas <span>Pretas</span></div>
+<div id="moves"></div>
+<div class="actions"><button id="undo" data-i="undo">Desfazer</button><button id="flip" data-i="flip">Inverter</button></div></article>
+</aside></main>
+<footer><span data-i="cpu"></span> ESP32 clássico <b>•</b> <span id="engine">USB offline</span> <div id="status" aria-live="polite"></div></footer>
+<dialog><form method="dialog"><button style="float:right">✕</button></form><div id="content"></div></dialog>
+<script src="assets/chess.js"></script><script src="app.js"></script><script src="session.js"></script></body></html>
