@@ -32,6 +32,6 @@ with serial.Serial('/dev/ttyUSB0',115200,timeout=4) as port:
             b.push_uci(reply[2])
         if b.is_repetition(3) or b.halfmove_clock>=100:break
 g=chess.pgn.Game.from_board(b)
-g.headers.update(Event='Gambito USB',White='Gambito v3 PC',Black='Gambito v4 ESP32',Result=b.result(claim_draw=True))
+g.headers.update(Event='Bekadrez USB',White='Bekadrez v3 PC',Black='Bekadrez v4 ESP32',Result=b.result(claim_draw=True))
 with open('bench/placa.pgn','w') as f:print(g,file=f)
 print(g)

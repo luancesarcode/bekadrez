@@ -9,10 +9,10 @@ function recordGame(){
    return
   }
   if(!gameId)gameId=prefix+Date.now()
-  game.setHeader('Event','Gambito')
+  game.setHeader('Event','Bekadrez')
   game.setHeader('Date',new Date(+gameId.slice(prefix.length)).toISOString().slice(0,10).replaceAll('-','.'))
   game.setHeader('White','Jogador')
-  game.setHeader('Black','Gambito USB v'+version)
+  game.setHeader('Black','Bekadrez USB v'+version)
   game.setHeader('Result',game.isCheckmate()?(game.turn()==='w'?'0-1':'1-0'):game.isDraw()?'1/2-1/2':'*')
   localStorage.setItem(gameId,game.pgn())
  }catch{ $('engine').textContent='Falha ao salvar PGN' }
@@ -23,7 +23,7 @@ $('archive').onclick=()=>{
  function download(ids){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([ids.map(k=>localStorage.getItem(k)).join('\n\n')+'\n'],{type:'application/x-chess-pgn'}))
-  a.download='gambito-'+ids.length+'-partidas.pgn'
+  a.download='bekadrez-'+ids.length+'-partidas.pgn'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
@@ -69,7 +69,7 @@ function receive(line){
   usbReady=true
   ram=arg+' bytes livres · maior bloco '+block+' bytes'
   $('device').textContent='● ESP32 conectado'
-  $('engine').textContent='Gambito USB'
+  $('engine').textContent='Bekadrez USB'
   render()
   if(computer())timer=setTimeout(reply,REPLY_DELAY_MS)
  }
@@ -133,7 +133,7 @@ async function connect(){
    await send('HELLO')
    await new Promise(resolve=>setTimeout(resolve,500))
   }
-  if(!usbReady&&port===link)disconnect('Firmware Gambito não identificado.')
+  if(!usbReady&&port===link)disconnect('Firmware Bekadrez não identificado.')
  }catch(e){
   if(port)disconnect('Falha na conexão.')
   else if(e.name!=='NotFoundError')show('<h3>USB indisponível</h3>Verifique as permissões da porta e feche outros monitores seriais.')
@@ -141,17 +141,17 @@ async function connect(){
 }
 $('device').onclick=$('chip').onclick=()=>{
  if(!navigator.serial)return show('<h3>USB indisponível</h3>Use um navegador com suporte a Web Serial e abra o site por HTTPS.')
- show('<h3>ESP32</h3><p>'+(usbReady?ram:'Selecione a porta CP2102 com firmware Gambito. O ESP32 escolherá os lances das pretas.')+'</p><button id="link">'+(port?'Desconectar':'Conectar USB')+'</button>')
+ show('<h3>ESP32</h3><p>'+(usbReady?ram:'Selecione a porta CP2102 com firmware Bekadrez. O ESP32 escolherá os lances das pretas.')+'</p><button id="link">'+(port?'Desconectar':'Conectar USB')+'</button>')
  $('link').onclick=port?()=>{modal.close();disconnect()}:connect
 }
 
 render()
 
-$('rating').onclick=()=>show(`<h3>Rating interno · Gambito</h3>
-<div class="ranking"><div><b>1. Gambito v4</b><strong>1752</strong></div>
-<div><b>2. Gambito v3</b><strong>1558</strong></div>
-<div><b>3. Gambito v2</b><strong>1446</strong></div>
-<div><b>4. Gambito v1</b><strong>1000</strong></div></div>
+$('rating').onclick=()=>show(`<h3>Rating interno · Bekadrez</h3>
+<div class="ranking"><div><b>1. Bekadrez v4</b><strong>1752</strong></div>
+<div><b>2. Bekadrez v3</b><strong>1558</strong></div>
+<div><b>3. Bekadrez v2</b><strong>1446</strong></div>
+<div><b>4. Bekadrez v1</b><strong>1000</strong></div></div>
 <p>Escala local contra a v1, fixada em 1000. Os pontos não equivalem ao Lichess ou à FIDE.</p>
 <p><b>v4 contra v3 · 1.000 partidas no PC</b><br>613 vitórias · 117 empates · 270 derrotas</p>
 <a href="bench/v4-v3.pgn" download>Baixar PGN v4 × v3</a> · <a href="bench/v4-v1.pgn" download>v4 × v1</a>`)

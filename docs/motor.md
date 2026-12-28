@@ -1,4 +1,4 @@
-# Gambito v3
+# Bekadrez v3
 Esta página registra a versão anterior. Para treinar e testar a versão atual, consulte o [guia da v4](v4.md). Os arquivos da v3 estão preservados em bench/v3.
 
 
@@ -41,4 +41,4 @@ A v1 vale 1000 por convenção. O desempenho contra ela é 1000 + 400 log10(p/(1
     .venv/bin/python bench/match.py .35 -2 200 bench/repeticao.pgn
     .venv/bin/python bench/report.py bench/repeticao.pgn
 
-O segundo argumento -2 escolhe v2, -1 escolhe v1 e 0 escolhe v3 determinística. Use classic como último argumento para a lista de aberturas. Para gravar na placa Gambito já identificada, desconecte a porta no navegador e execute firmware/instalar.sh. Recarregue a página e conecte novamente. A atualização substitui o firmware.
+O segundo argumento -2 escolhe v2, -1 escolhe v1 e 0 escolhe v3 determinística. Use classic como último argumento para a lista de aberturas. Para gravar na placa Bekadrez já identificada, desconecte a porta no navegador e execute firmware/instalar.sh. Recarregue a página e conecte novamente. A atualização substitui o firmware.

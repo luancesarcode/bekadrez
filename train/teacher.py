@@ -5,7 +5,7 @@ def generate(i):
     rng=random.Random(8500+i)
     b=chess.Board()
     g=chess.pgn.Game()
-    g.headers.update(Event='Gambito policy',Round=str(i+1),White='Stockfish 15.1 mix',Black='Stockfish 15.1 mix')
+    g.headers.update(Event='Bekadrez policy',Round=str(i+1),White='Stockfish 15.1 mix',Black='Stockfish 15.1 mix')
     n=g
     engine=chess.engine.SimpleEngine.popen_uci(sys.argv[1])
     engine.configure({'Use NNUE':False,'Hash':8})

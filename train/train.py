@@ -29,7 +29,7 @@ def generate():
             return gain-cost+random.random()*2+.4*b.gives_check(m)
         b.push(random.choice(moves) if random.random()<.23 else max(moves,key=priority))
     g=chess.pgn.Game.from_board(b)
-    g.headers.update(Event='Gambito treino',White='Gerador A',Black='Gerador B')
+    g.headers.update(Event='Bekadrez treino',White='Gerador A',Black='Gerador B')
     return g
 
 path=a.pgn or Path(f'train/treino-{a.seed}-{a.games}.pgn')

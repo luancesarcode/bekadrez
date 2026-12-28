@@ -90,7 +90,7 @@ $('reset').onclick=()=>{
 $('save').onclick=()=>{
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([game.pgn()],{type:'application/x-chess-pgn'}))
- link.download='gambito.pgn'
+ link.download='bekadrez.pgn'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }

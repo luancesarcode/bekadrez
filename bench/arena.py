@@ -28,9 +28,9 @@ def match(i):
     outcome=b.outcome()
     winner=outcome.winner if outcome else None
     g=chess.pgn.Game.from_board(b)
-    names=[{1:'Gambito v1',3:'Gambito v3',8:'Gambito v4'}.get(v,f'Experimento {v}') for v in (A,B)]
+    names=[{1:'Bekadrez v1',3:'Bekadrez v3',8:'Bekadrez v4'}.get(v,f'Experimento {v}') for v in (A,B)]
     if not white:names.reverse()
-    g.headers.update(Event='Gambito CPU',Round=str(i+1),White=names[0],Black=names[1],Result=b.result() if outcome else '1/2-1/2',Termination=outcome.termination.name if outcome else 'limit/repetition')
+    g.headers.update(Event='Bekadrez CPU',Round=str(i+1),White=names[0],Black=names[1],Result=b.result() if outcome else '1/2-1/2',Termination=outcome.termination.name if outcome else 'limit/repetition')
     return (.5 if winner is None else int(winner==white)),str(g)
 if __name__=='__main__':
     points=[]
