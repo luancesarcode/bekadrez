@@ -8,7 +8,7 @@ Motor de xadrez neural para o ESP32. O navegador cuida das regras e do tabuleiro
 
 ## Como jogar
 
-Com o projeto baixado e o firmware instalado, siga os passos abaixo.
+Com o firmware instalado no ESP32, conecte a placa por USB.
 
 Abra o [Gambito online](https://luancesarcode.github.io/gambito-esp32/) ou o arquivo [index.html](index.html) em um navegador com suporte a Web Serial. Você joga de brancas contra o ESP32. Para começar, clique em **ESP32 offline**, escolha **Conectar USB** e selecione o CP2102. A conexão é confirmada pelo firmware. Clique no indicador conectado para ver a memória livre ou desconectar. O acesso à porta precisa estar liberado para o usuário do navegador.
 
