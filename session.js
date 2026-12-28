@@ -140,8 +140,8 @@ async function connect(){
  }
 }
 $('device').onclick=$('chip').onclick=()=>{
- if(!navigator.serial)return show('<h3>USB indisponível</h3>Abra em Chrome ou Chromium no localhost.')
- show('<h3>ESP32 clássico</h3><p>'+(usbReady?ram:'Selecione a porta CP2102 com firmware Gambito. O ESP32 escolherá os lances das pretas.')+'</p><button id="link">'+(port?'Desconectar':'Conectar USB')+'</button>')
+ if(!navigator.serial)return show('<h3>USB indisponível</h3>Use um navegador com suporte a Web Serial e abra o site por HTTPS.')
+ show('<h3>ESP32</h3><p>'+(usbReady?ram:'Selecione a porta CP2102 com firmware Gambito. O ESP32 escolherá os lances das pretas.')+'</p><button id="link">'+(port?'Desconectar':'Conectar USB')+'</button>')
  $('link').onclick=port?()=>{modal.close();disconnect()}:connect
 }
 

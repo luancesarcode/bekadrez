@@ -1,8 +1,8 @@
 # Gambito · ESP32
 
-Motor de xadrez neural para o ESP32 clássico. O navegador cuida das regras e do tabuleiro, e a placa escolhe os lances das pretas via USB. Funciona offline com os pesos incluídos.
+Motor de xadrez neural para o ESP32. O navegador cuida das regras e do tabuleiro, e a placa escolhe os lances das pretas via USB. Funciona offline com os pesos incluídos.
 
-**[Treino e resultados da v4](docs/v4.md) · [Partida na placa](bench/placa.pgn) · [Firmware](firmware/src)**
+**[Jogar agora](https://luancesarcode.github.io/gambito-esp32/) · [Treino e resultados da v4](docs/v4.md) · [Partida na placa](bench/placa.pgn) · [Firmware](firmware/src)**
 
 ![Tabuleiro do Gambito](docs/usb.png)
 
@@ -10,7 +10,7 @@ Motor de xadrez neural para o ESP32 clássico. O navegador cuida das regras e do
 
 Com o projeto baixado e o firmware instalado, siga os passos abaixo.
 
-Abra [index.html](index.html) no Chromium. Você joga de brancas contra o ESP32. Para começar, clique em **ESP32 offline**, escolha **Conectar USB** e selecione o CP2102. A conexão é confirmada pelo firmware. Clique no indicador conectado para ver a memória livre ou desconectar. O acesso à porta precisa estar liberado para o usuário do navegador.
+Abra o [Gambito online](https://luancesarcode.github.io/gambito-esp32/) ou o arquivo [index.html](index.html) em um navegador com suporte a Web Serial. Você joga de brancas contra o ESP32. Para começar, clique em **ESP32 offline**, escolha **Conectar USB** e selecione o CP2102. A conexão é confirmada pelo firmware. Clique no indicador conectado para ver a memória livre ou desconectar. O acesso à porta precisa estar liberado para o usuário do navegador.
 
 Para instalar o firmware pela primeira vez, veja [Firmware e protocolo](#firmware-e-protocolo).
 

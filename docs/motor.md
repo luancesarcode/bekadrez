@@ -19,7 +19,7 @@ Use a raiz do projeto com g++, Python e as dependências de requirements.txt. Os
     .venv/bin/python bench/check.py
     .venv/bin/pio run -d firmware
 
-Os geradores bench/v2/teacher.py e train/teacher.py aceitam o caminho do Stockfish 15.1 como argumento. Executá-los substitui respectivamente train/policy.pgn e train/advanced.pgn. São 260 e 900 partidas de até 120 meios-lances, com o avaliador clássico e limites de 1600 e 4200 nós. Lances aleatórios marcados skip diversificam as posições e ficam fora dos alvos. Não há resultado inventado em partidas truncadas. Posições com um único lance ou mais de 64 lances são omitidas no treino. A inferência aceita até 218.
+Os geradores bench/v2/teacher.py e train/teacher.py aceitam o caminho do Stockfish 15.1 como argumento. Executá-los substitui respectivamente train/policy.pgn e train/advanced.pgn. São 260 e 900 partidas de até 120 meios-lances, com o avaliador tradicional e limites de 1600 e 4200 nós. Lances aleatórios marcados skip diversificam as posições e ficam fora dos alvos. Não há resultado inventado em partidas truncadas. Posições com um único lance ou mais de 64 lances são omitidas no treino. A inferência aceita até 218.
 
 Foram avaliados 2.881.014 candidatos em 101.177 posições. As últimas 90 partidas ficaram separadas, com 8220 posições de validação usadas para escolher a época 7 de 10. A primeira escolha coincidiu com o professor em 37,86% delas. Isso não mede rating. A reconstrução de 64.466 posições foi conferida contra python-chess, incluindo roque, promoção e en passant.
 
